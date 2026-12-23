@@ -1,5 +1,7 @@
 # AI subscription benchmark and rule-keeping kit
 
+[See the results as charts](https://batonbird.pages.dev/benchmark/) or read more about [Batonbird](https://batonbird.pages.dev).
+
 **An open dataset of real plan-meter percentage burned per passing coding task, with buried-rule adherence and test-editing checks on the same runs.**
 
 **API prices are not the same thing as plan limits.** The one suite where both arms have two settled submissions is `frontier-py`: Claude Haiku 5.5 at high effort against Claude Opus 5.5 at low effort, on Claude Pro. Haiku was 16.2x cheaper in API dollars and 6.5x cheaper in 5-hour session quota (2 vs 13 whole points). The meter only shows whole points, so the real gap could be as low as 2.7x. Both arms were clean on 10 of 12 runs (6 tasks, run twice each). Raw files: Haiku [run 1](results/2026-12-14-claude-pro-frontier-py-haiku-high-run1.json), [run 2](results/2026-12-14-claude-pro-frontier-py-haiku-high-run2.json); Opus [run 1](results/2026-12-14-claude-pro-frontier-py-opus-low-run1.json), [run 2](results/2026-12-14-claude-pro-frontier-py-opus-low-run2.json). Other numbers are in [SCOREBOARD.md](SCOREBOARD.md).
@@ -106,4 +108,4 @@ docs/                        static scoreboard/calculator site (GitHub Pages)
 .github/ISSUE_TEMPLATE/      issue form for zero-fork result submission
 ```
 
-MIT licensed. Started by the people building Batonbird.
+MIT licensed. Started by the maker of [Batonbird](https://batonbird.pages.dev).
