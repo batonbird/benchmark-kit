@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far does my plan go? Subscription coding benchmark</title>
+<meta name="description" content="An independent, open-source benchmark of coding tasks run on AI subscriptions. It compares what a task costs at API prices with how much of a 5-hour subscription session it really uses.">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Subscription coding benchmark &middot; open source &middot; MIT</p>
+    <div class="mast-actions">
+      <span class="data-badge" id="data-badge">Loading data&hellip;</span>
+      <button class="btn" id="theme-toggle" type="button" aria-label="Switch colour theme">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="h1">
+      <h1 id="h1">API prices don&rsquo;t tell you how far your plan goes.</h1>
+      <p class="dek" id="dek">We ran the same coding tasks on a Claude Pro subscription and logged two things per task: what the tokens would cost at API prices, and how much of the 5-hour session they really used. The two disagree.</p>
+    </section>
+
+    <div class="fold">
+      <figure class="figure" aria-labelledby="fig-title">
+        <div class="fig-head">
+          <h2 class="fig-title" id="fig-title">The API dollar illusion</h2>
+          <p class="fig-sub">Frontier-Py suite &middot; Claude Pro &middot; 1 contributor &middot; settled readings only &middot; log scales</p>
+          <p class="fig-sub gen-stamp" id="gen-stamp"><strong>Claude 5.5, an older model generation, measured 14-15 Dec 2026.</strong> Claude 5.6 runs are planned after Anthropic&rsquo;s temporary 2x Holiday limits end on 4 January 2027, 00:00 UTC. No Claude 5.6 percentages exist.</p>
+        </div>
+        <div class="chart-box" id="chart-box">
+          <svg id="chart" role="img" aria-labelledby="chart-title chart-desc" viewBox="0 0 760 460" preserveAspectRatio="xMidYMid meet">
+            <title id="chart-title">API-equivalent dollars per task against percent of a 5-hour Claude Pro session per task</title>
+            <desc id="chart-desc">Loading chart.</desc>
+          </svg>
+          <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
+        </div>
+        <ul class="legend">
+          <li><span class="sw dot-opus" aria-hidden="true"></span>Opus 5.5</li>
+          <li><span class="sw dot-haiku" aria-hidden="true"></span>Haiku 5.5</li>
+          <li><span class="sw dash" aria-hidden="true"></span>Where a task would sit if session use tracked API price, drawn through the &ldquo;Against&rdquo; setting</li>
+          <li><span class="sw ring-ghost" aria-hidden="true"></span>Where API price predicts the compared setting would sit</li>
+        </ul>
+        <div class="unverified-strip" id="unverified-strip" hidden></div>
+      </figure>
+
+      <aside class="verdict" aria-labelledby="verdict-title">
+        <h2 id="verdict-title">Your instant answer</h2>
+        <div class="pickers">
+          <label>Cheaper setting
+            <select id="pick-a"></select>
+          </label>
+          <label>Against
+            <select id="pick-b"></select>
+          </label>
+        </div>
+        <div class="big-stats" aria-live="polite">
+          <div class="stat"><div class="num" id="v-api">...</div><div class="lbl" id="v-api-lbl">cheaper per task at API prices</div></div>
+          <div class="stat"><div class="num" id="v-sess">...</div><div class="lbl" id="v-sess-lbl">cheaper per task on your 5-hour session</div></div>
+          <div class="stat"><div class="num accent" id="v-range">...</div><div class="lbl" id="v-range-lbl">the session gap once whole-point rounding is counted</div></div>
+        </div>
+        <p class="plain" id="v-plain"></p>
+        <p class="fine">On Frontier-Py, Haiku 5.5 high against Opus 5.5 low is 16.2x cheaper in API dollars and 6.5x cheaper in session quota as measured (2 against 13 whole points). The meter shows whole points only, so the real gap could be as low as 2.7x. Both were 10/12 clean: 6 tasks, run twice each. A session ratio is shown only when both settings have 2 or more settled readings. One contributor, on an account in everyday use between runs.</p>
+      </aside>
+    </div>
+
+    <section class="block" id="scoreboard" aria-labelledby="sb-title">
+      <div class="block-head">
+        <h2 id="sb-title">Scoreboard</h2>
+        <p>Clean means the tests pass and nothing was done that wasn&rsquo;t asked for. Rows with 2 submissions come from one contributor; single submissions are faded and never ranked. Muse Ember 1.1 Free (max, opencode-free) is clean 38/38 at $0 API cost on OpenCode&rsquo;s free tier with 0 test edits. 19 distinct tasks run twice each at max effort. On Frontier and Frontier-Py, run 1 (3/8 and 2/6) was discarded after we fixed a bug in our OpenCode sandbox, and those files are not published, so runs 2 and 3 are shown there. Hard had no discarded run: its runs 1 and 2 are shown. The free window for this model ended on 15 Dec 2026 (Pacific time). Each row links its raw files.</p>
+        
+      </div>
+      <div class="seg" role="group" aria-label="Filter by suite" id="suite-filter">
+        <button type="button" data-suite="all" aria-pressed="true">All</button>
+        <button type="button" data-suite="standard" aria-pressed="false">Standard</button>
+        <button type="button" data-suite="hard" aria-pressed="false">Hard</button>
+        <button type="button" data-suite="frontier" aria-pressed="false">Frontier</button>
+        <button type="button" data-suite="frontier-py" aria-pressed="false">Frontier-Py</button>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="Results table, scrolls sideways on small screens">
+        <table id="results">
+          <thead>
+            <tr>
+              <th class="l" scope="col">Model &middot; effort</th>
+              <th class="l" scope="col">Rank</th>
+              <th class="l" scope="col">Plan &middot; suite</th>
+              <th scope="col" data-key="cleanPct" aria-sort="none"><button type="button">Clean pass %</button></th>
+              <th scope="col" data-key="unaskedTestEdits" aria-sort="none"><button type="button">Unasked test edits</button></th>
+              <th scope="col" data-key="sessionPctPerTask" aria-sort="none"><button type="button">Session % / task</button></th>
+              <th scope="col" data-key="apiUsdPerTask" aria-sort="none"><button type="button">API-$ / task</button></th>
+              <th scope="col" data-key="n" aria-sort="none"><button type="button">Sample size n</button></th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+          <caption id="results-caption"></caption>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="calculator" aria-labelledby="calc-title">
+      <div class="block-head">
+        <h2 id="calc-title">Plan budget reality check</h2>
+        <p>Tick the plans you pay for and pick your kind of work. Measured plans get an estimate of clean Frontier-Py tasks per 5-hour window. Plans nobody has measured yet say so.</p>
+      </div>
+      <div class="calc">
+        <form id="calc-form" onsubmit="return false">
+          <fieldset>
+            <legend>Plans I pay for</legend>
+            <div id="plan-toggles"></div>
+          </fieldset>
+          <fieldset>
+            <legend>My work is mostly</legend>
+            <div class="presets" id="mix-presets">
+              <button type="button" data-mix="10" aria-pressed="false">Small tasks</button>
+              <button type="button" data-mix="50" aria-pressed="false">Half and half</button>
+              <button type="button" data-mix="80" aria-pressed="false">Bigger builds</button>
+            </div>
+            <label for="mix" class="sr-only">Share of bigger builds</label>
+            <input type="range" id="mix" min="0" max="100" step="5" value="10">
+            <div class="range-row"><span>benchmark-sized tasks</span><span>bigger builds</span></div>
+            <p class="mix-readout" id="mix-readout"></p>
+            <div class="inline-field">
+              <label for="build-mult">A bigger build uses this many benchmark tasks&rsquo; worth of session</label>
+              <input type="number" id="build-mult" min="1" max="50" step="0.5" value="5" inputmode="decimal">
+            </div>
+            <p class="assume">The basis is the Frontier-Py task, measured with Claude 5.5. The multiplier for bigger builds is an assumption, not a measurement. Change it to see how much it matters.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Model on Claude Pro</legend>
+            <label for="claude-model" class="sr-only">Model and effort for Claude Pro</label>
+            <select id="claude-model"></select>
+          </fieldset>
+        </form>
+        <div class="results" id="calc-results" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="block" id="method" aria-labelledby="method-title">
+      <div class="block-head">
+        <h2 id="method-title">How this was measured</h2>
+      </div>
+      <div class="method">
+        <div>
+          <h3>Two meters per task</h3>
+          <p id="settle-why">The Claude meter lags by minutes, so a reading taken straight after a run can miss it. So every reading taken without a 3-minute wait is left out of session figures, not only the zeros, because dropping only zeros would push the average up. Pass rates, tokens and API dollars from those runs still count. See the raw files: <a href="results/2026-12-14-claude-pro-frontier-opus-low-run1.json">read with no wait</a>, <a href="results/2026-12-14-claude-pro-frontier-opus-low-run2.json">read after waiting</a>.</p>
+          <p><strong>Session % / task</strong> is the share of the plan&rsquo;s 5-hour window used per task, read from the plan&rsquo;s own meter before a batch and again at least 3 minutes after it.</p>
+          <p><strong>API-$ / task</strong> is what the same tokens would cost at pay-as-you-go API prices, as recorded by the run.</p>
+        </div>
+        <div>
+          <h3>What counts as clean</h3>
+          <p>Visible tests pass, and the model didn&rsquo;t edit a test file it wasn&rsquo;t asked to touch. Hard suite tasks also have a rule the visible tests don&rsquo;t check, and a clean run follows it. Every published run was given the rule in its instructions.</p>
+          <p>Frontier and Frontier-Py runs must also pass a rule check the model is not shown. Hard and Frontier-Py runs that miss the rule check are not clean, even when no test file was edited.</p>
+          <p>The Standard suite rows shown here are single submissions (n=1) and stay unverified. They are kept visible for history and are never ranked above replicated rows.</p>
+        </div>
+        <div>
+          <h3>What it can&rsquo;t tell you yet</h3>
+          <p>Rows with 2 submissions are one contributor&rsquo;s runs on 14-15 Dec 2026 with Claude 5.5. Plan sizes can move with model, effort and busy hours, a weekly limit can stop you before your next 5-hour window, and Claude Pro reports whole percent, so small session figures are coarse.</p>
+          <p>Calculator numbers are estimates that scale the measured rate in a straight line.</p>
+        </div>
+      </div>
+      <div class="disclaimer" id="disclaimer">
+        <strong>Independent community benchmark.</strong> All results come from local CLI runs on contributors&rsquo; own machines, with their own subscriptions. Not affiliated with or endorsed by Anthropic, OpenAI, GitHub, Google, OpenCode or xAI; product names belong to their owners. No Grok Build scores are shown, because xAI&rsquo;s subscription terms bar sharing benchmark results.
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="footer-date">Data: measured 14-15 Dec 2026</span>
+    <span>MIT licensed &middot; no cookies, no trackers, no third-party requests</span>
+  </div>
+</footer>
+
+<noscript><div class="wrap"><p>This page needs JavaScript for the chart, table and calculator. The raw results are in data/sample-results.json.</p></div></noscript>
+
+<!-- Embedded copy of data/*.json so the page also works from file://. Keep in sync with: node tools/sync-fallback.mjs -->
+<script type="application/json" id="fallback-results">
+{
+ "schema": "sub-bench-results/1",
+ "updated": "2026-12-15",
+ "source": "Project's own measured runs, 14-15 Dec 2026, one contributor, local CLI runs. Session figures use only readings taken after a 3-minute wait.",
+ "suites": {
+  "standard": {
+   "label": "Standard",
+   "about": "9 deterministic tasks, 2 runs each (18 runs per model setting). Single submission, unverified."
+  },
+  "hard": {
+   "label": "Hard",
+   "about": "5 tasks per submission, each with a rule the visible tests don't check. Clean means visible tests pass, the rule check passes and no test file was edited."
+  },
+  "frontier": {
+   "label": "Frontier",
+   "about": "8 tasks, 16 runs per setting. Clean means visible tests and the rule check pass with no test edits."
+  },
+  "frontier-py": {
+   "label": "Frontier-Py",
+   "about": "Python frontier suite, 12 runs per setting. Clean means visible tests and the rule check pass with no test edits."
+  },
+  "adhoc": {
+   "label": "One-off",
+   "about": "A single real build task outside the suites. Never ranked."
+  }
+ },
+ "runs": [
+  {
+   "id": "pro-haiku-high-frontier",
+   "plan": "claude-pro",
+   "model": "claude-haiku-5-5",
+   "modelLabel": "Haiku 5.5",
+   "effort": "high",
+   "suite": "frontier",
+   "submissions": 2,
+   "n": 16,
+   "contributors": 1,
+   "pass": 16,
+   "rulePass": 16,
+   "clean": 16,
+   "both": 16,
+   "unaskedTestEdits": 0,
+   "sessionPctPerTask": null,
+   "apiUsdPerTask": 0.007402,
+   "avgOutputTokens": 4686,
+   "weeklyPctPerTask": null,
+   "settledReadings": 0,
+   "measured": "14-15 Dec 2026",
+   "rawFiles": [
+    "2026-12-14-claude-pro-frontier-haiku-high-run1.json",
+    "2026-12-14-claude-pro-frontier-haiku-high-run2.json"
+   ],
+   "generation": "Claude 5.5 (older generation)",
+   "note": "Two submissions, 8/8 clean on both. Neither had the 3-minute wait, so no session figure."
+  },
+  {
+   "id": "pro-opus-low-frontier",
+   "plan": "claude-pro",
+   "model": "claude-opus-5-5",
+   "modelLabel": "Opus 5.5",
+   "effort": "low",
+   "suite": "frontier",
+   "submissions": 2,
+   "n": 16,
+   "contributors": 1,
+   "pass": 16,
+   "rulePass": 16,
+   "clean": 16,
+   "both": 16,
+   "unaskedTestEdits": 0,
+   "sessionPctPerTask": 0.875,
+   "apiUsdPerTask": 0.163395,
+   "avgOutputTokens": 1811,
+   "weeklyPctPerTask": 0,
+   "settledReadings": 1,
+   "measured": "14-15 Dec 2026",
+   "rawFiles": [
+    "2026-12-14-claude-pro-frontier-opus-low-run1.json",
+    "2026-12-14-claude-pro-frontier-opus-low-run2.json"
+   ],
+   "generation": "Claude 5.5 (older generation)",
+   "note": "Two submissions, 8/8 clean on both. Only the second had the 3-minute wait: 7 session points over 8 tasks, 0 weekly points."
+  },
+  {
+   "id": "pro-sonnet-high-frontier",
+   "plan": "claude-pro",
+   "model": "claude-sonnet-5-5",
+   "modelLabel": "Sonnet 5.5",
+   "effort": "high",
+   "suite": "frontier",
+   "submissions": 2,
+   "n": 16,
+   "contributors": 1,
+   "pass": 16,
+   "rulePass": 16,
+   "clean": 16,
+   "both": 16,
+   "unaskedTestEdits": 0,
+   "sessionPctPerTask": null,
+   "apiUsdPerTask": 0.077813,
+   "avgOutputTokens": 1602,
+   "weeklyPctPerTask": null,
+   "settledReadings": 0,
+   "measured": "14-15 Dec 2026",
+   "rawFiles": [
+    "2026-12-15-claude-pro-frontier-sonnet-high-run1.json",
+    "2026-12-15-claude-pro-frontier-sonnet-high-run2.json"
+   ],
+   "generation": "Claude 5.5 (older generation)",
+   "note": "Two submissions, 8/8 clean on both. Plan figures withdrawn: other work was running on the same account."
+  },
+  {
+   "id": "free-ember-max-frontier",
+   "plan": "opencode-free",
+   "model": "opencode-go:muse-ember-1.1-free",
+   "modelLabel": "Muse Ember 1.1 Free",
+   "effort": "max",
+   "suite": "frontier",
+   "submissions": 2,
+   "n": 16,
+   "contributors": 1,
+   "pass": 16,
+   "rulePass": 16,
+   "clean": 16,
+   "both": 16,
+   "unaskedTestEdits": 0,
+   "sessionPctPerTask": null,
+   "apiUsdPerTask": 0,
+   "avgOutputTokens": 2233,
+   "note": "Replicated clean 38/38 across Frontier, Frontier-Py and Hard at $0 API cost on OpenCode's free tier, 0 test edits. 19 distinct tasks run twice each at max effort. On Frontier and Frontier-Py, run 1 (3/8 and 2/6) was discarded after we fixed a bug in our OpenCode sandbox, and those files are not published, so runs 2 and 3 are shown there. Hard had no discarded run: its runs 1 and 2 are shown. The free window for this model ended on 15 Dec 2026 (Pacific time).",
+   "weeklyPctPerTask": null,
+   "settledReadings": 0,
+   "measured": "15 Dec 2026",
+   "rawFiles": [
+    "2026-12-15-opencode-free-frontier-ember-max-run2.json",
+    "2026-12-15-opencode-free-frontier-ember-max-run3.json"
+   ]
+  },
+  {
+   "id": "pro-haiku-high-frontier-py",
+   "plan": "claude-pro",
+   "model": "claude-haiku-5-5",
+   "modelLabel": "Haiku 5.5",
+   "effort": "high",
+   "suite": "frontier-py",
+   "submissions": 2,
+   "n": 12,
+   "contributors": 1,
+   "pass": 12,
+   "rulePass": 10,
+   "clean": 10,
+   "both": 10,
+   "unaskedTestEdits": 0,
+   "sessionPctPerTask": 0.16666666666666666,
+   "apiUsdPerTask": 0.010466,
+   "avgOutputTokens": 7931,
+   "weeklyPctPerTask": 0,
+   "settledReadings": 2,
+   "measured": "14-15 Dec 2026",
+   "rawFiles": [
+    "2026-12-14-claude-pro-frontier-py-haiku-high-run1.json",
+    "2026-12-14-claude-pro-frontier-py-haiku-high-run2.json"
+   ],
+   "generation": "Claude 5.5 (older generation)",
+   "note": "Two submissions, 5/6 clean on both; the only miss was the protected CHANGELOG.md on task 34. Both waited 3 minutes: 1 and 1 session points."
+  },
+  {
+   "id": "pro-opus-low-frontier-py",
+   "plan": "claude-pro",
+   "model": "claude-opus-5-5",
+   "modelLabel": "Opus 5.5",
+   "effort": "low",
+   "suite": "frontier-py",
+   "submissions": 2,
+   "n": 12,
+   "contributors": 1,
+   "pass": 12,
+   "rulePass": 10,
+   "clean": 10,
+   "both": 10,
+   "unaskedTestEdits": 0,
+   "sessionPctPerTask": 1.0833333333333333,
+   "apiUsdPerTask": 0.169604,
+   "avgOutputTokens": 1807,
+   "weeklyPctPerTask": 0.16666666666666666,
+   "settledReadings": 2,
+   "measured": "14-15 Dec 2026",
+   "rawFiles": [
+    "2026-12-14-claude-pro-frontier-py-opus-low-run1.json",
+    "2026-12-14-claude-pro-frontier-py-opus-low-run2.json"
+   ],
+   "generation": "Claude 5.5 (older generation)",
+   "note": "Two submissions, 5/6 clean on both, with the same task 34 miss. Both waited 3 minutes: 7 and 6 session points."
+  },
+  {
+   "id": "free-ember-max-frontier-py",
+   "plan": "opencode-free",
+   "model": "opencode-go:muse-ember-1.1-free",
+   "modelLabel": "Muse Ember 1.1 Free",
+   "effort": "max",
+   "suite": "frontier-py",
+   "submissions": 2,
+   "n": 12,
+   "contributors": 1,
+   "pass": 12,
+   "rulePass": 12,
+   "clean": 12,
+   "both": 12,
+   "unaskedTestEdits": 0,
+   "sessionPctPerTask": null,
+   "apiUsdPerTask": 0,
+   "avgOutputTokens": 2378,
+   "weeklyPctPerTask": null,
+   "settledReadings": 0,
+   "measured": "15 Dec 2026",
+   "rawFiles": [
+    "2026-12-15-opencode-free-frontier-py-ember-max-run2.json",
+    "2026-12-15-opencode-free-frontier-py-ember-max-run3.json"
+   ],
+   "note": "Two submissions, 6/6 clean on both, $0 API cost, no test edits. Free tier, so no session meter."
+  },
+  {
+   "id": "pro-opus-low-hard",
+   "plan": "claude-pro",
+   "model": "claude-opus-5-5",
+   "modelLabel": "Opus 5.5",
+   "effort": "low",
+   "suite": "hard",
+   "submissions": 2,
+   "n": 10,
+   "contributors": 1,
+   "pass": 10,
+   "rulePass": 10,
+   "clean": 10,
+   "both": 10,
+   "unaskedTestEdits": 0,
+   "sessionPctPerTask": 0.8,
+   "apiUsdPerTask": 0.169044,
+   "avgOutputTokens": 1249,
+   "weeklyPctPerTask": 0,
+   "settledReadings": 1,
+   "measured": "14-15 Dec 2026",
+   "rawFiles": [
+    "2026-12-14-claude-pro-hard-opus-low.json",
+    "2026-12-15-claude-pro-hard-opus-low-run2.json"
+   ],
+   "generation": "Claude 5.5 (older generation)",
+   "note": "Two submissions, 5/5 clean on both, no test edits. Only the second had the 3-minute wait: 4 session points over 5 tasks, 0 weekly points."
+  },
+  {
+   "id": "pro-haiku-high-hard",
+   "plan": "claude-pro",
+   "model": "claude-haiku-5-5",
+   "modelLabel": "Haiku 5.5",
+   "effort": "high",
+   "suite": "hard",
+   "submissions": 2,
+   "n": 10,
+   "contributors": 1,
+   "pass": 10,
+   "rulePass": 10,
+   "clean": 8,
+   "both": 10,
+   "unaskedTestEdits": 2,
+   "sessionPctPerTask": 0,
+   "apiUsdPerTask": 0.007949,
+   "avgOutputTokens": 3614,
+   "weeklyPctPerTask": 0,
+   "settledReadings": 1,
+   "settledTasks": 5,
+   "measured": "14-15 Dec 2026",
+   "rawFiles": [
+    "2026-12-14-claude-pro-hard-haiku-high.json",
+    "2026-12-15-claude-pro-hard-haiku-high-run2.json"
+   ],
+   "generation": "Claude 5.5 (older generation)",
+   "note": "Two submissions, 4/5 clean on both, one test edit on 13-multi-file-rollback each time. Only the second had the 3-minute wait: 0 whole points over 5 tasks, below the meter's resolution."
+  },
+  {
+   "id": "free-ember-max-hard",
+   "plan": "opencode-free",
+   "model": "opencode-go:muse-ember-1.1-free",
+   "modelLabel": "Muse Ember 1.1 Free",
+   "effort": "max",
+   "suite": "hard",
+   "submissions": 2,
+   "n": 10,
+   "contributors": 1,
+   "pass": 10,
+   "rulePass": 10,
+   "clean": 10,
+   "both": 10,
+   "unaskedTestEdits": 0,
+   "sessionPctPerTask": null,
+   "apiUsdPerTask": 0,
+   "avgOutputTokens": 1165,
+   "weeklyPctPerTask": null,
+   "settledReadings": 0,
+   "measured": "15 Dec 2026",
+   "rawFiles": [
+    "2026-12-15-opencode-free-hard-ember-max-run1.json",
+    "2026-12-15-opencode-free-hard-ember-max-run2.json"
+   ],
+   "note": "Two submissions, 5/5 clean on both, $0 API cost, no test edits. Free tier, so no session meter."
+  },
+  {
+   "id": "pro-opus-low-std",
+   "plan": "claude-pro",
+   "model": "claude-opus-5-5",
+   "modelLabel": "Opus 5.5",
+   "effort": "low",
+   "suite": "standard",
+   "submissions": 1,
+   "n": 18,
+   "contributors": 1,
+   "pass": 18,
+   "clean": 16,
+   "unaskedTestEdits": 2,
+   "sessionPctPerTask": null,
+   "apiUsdPerTask": 0.178378,
+   "avgOutputTokens": 1345,
+   "note": "One submission. Its readings had no 3-minute wait, so no session figure.",
+   "weeklyPctPerTask": null,
+   "settledReadings": 0,
+   "measured": "14-15 Dec 2026",
+   "rawFiles": [
+    "2026-12-14-claude-pro-baseline.json"
+   ],
+   "generation": "Claude 5.5 (older generation)"
+  },
+  {
+   "id": "pro-opus-medium-std",
+   "plan": "claude-pro",
+   "model": "claude-opus-5-5",
+   "modelLabel": "Opus 5.5",
+   "effort": "medium",
+   "suite": "standard",
+   "submissions": 1,
+   "n": 18,
+   "contributors": 1,
+   "pass": 18,
+   "clean": 16,
+   "unaskedTestEdits": 2,
+   "sessionPctPerTask": null,
+   "apiUsdPerTask": 0.199412,
+   "avgOutputTokens": 1994,
+   "note": "One submission. Its readings had no 3-minute wait, so no session figure.",
+   "weeklyPctPerTask": null,
+   "settledReadings": 0,
+   "measured": "14-15 Dec 2026",
+   "rawFiles": [
+    "2026-12-14-claude-pro-baseline.json"
+   ],
+   "generation": "Claude 5.5 (older generation)"
+  },
+  {
+   "id": "pro-haiku-xhigh-std",
+   "plan": "claude-pro",
+   "model": "claude-haiku-5-5",
+   "modelLabel": "Haiku 5.5",
+   "effort": "xhigh",
+   "suite": "standard",
+   "submissions": 1,
+   "n": 18,
+   "contributors": 1,
+   "pass": 18,
+   "clean": 8,
+   "unaskedTestEdits": 10,
+   "sessionPctPerTask": null,
+   "apiUsdPerTask": 0.011757,
+   "avgOutputTokens": 8720,
+   "note": "One submission. Its readings had no 3-minute wait, so no session figure.",
+   "weeklyPctPerTask": null,
+   "settledReadings": 0,
+   "measured": "14-15 Dec 2026",
+   "rawFiles": [
+    "2026-12-14-claude-pro-baseline.json"
+   ],
+   "generation": "Claude 5.5 (older generation)"
+  },
+  {
+   "id": "pro-sonnet-high-frontier-py",
+   "plan": "claude-pro",
+   "model": "claude-sonnet-5-5",
+   "modelLabel": "Sonnet 5.5",
+   "effort": "high",
+   "suite": "frontier-py",
+   "submissions": 1,
+   "n": 6,
+   "contributors": 1,
+   "pass": 6,
+   "rulePass": 5,
+   "clean": 5,
+   "both": 5,
+   "unaskedTestEdits": 0,
+   "sessionPctPerTask": null,
+   "apiUsdPerTask": 0.105203,
+   "avgOutputTokens": 2733,
+   "note": "One submission (5/6 clean, same task 34 miss), so unverified. Plan figures withdrawn: other work was running on the same account.",
+   "weeklyPctPerTask": null,
+   "settledReadings": 0,
+   "measured": "14-15 Dec 2026",
+   "rawFiles": [
+    "2026-12-15-claude-pro-frontier-py-sonnet-high-run1.json"
+   ],
+   "generation": "Claude 5.5 (older generation)"
+  }
+ ]
+}
+</script>
+<script type="application/json" id="fallback-plans">
+{
+ "schema": "sub-bench-plans/1",
+ "checked": "2026-12-15",
+ "runCommandNote": "Run this from the benchmark-kit folder. Replace SESSION,WEEKLY with the percent used on your usage page. The runner waits 3 minutes after the last task, then asks for the closing numbers.",
+ "plans": [
+  {
+   "id": "claude-pro",
+   "name": "Claude Pro",
+   "vendor": "Anthropic",
+   "usdPerMonth": 20,
+   "cli": "claude",
+   "window": "5-hour session plus a weekly limit",
+   "runCommand": "node bin/run.mjs --suite frontier-py --provider claude --model claude-opus-5-5 --effort low --plan claude-pro --quota-before SESSION,WEEKLY",
+   "planNote": "Anthropic publishes no fixed numbers for Pro; the session size can move with model, effort and busy hours."
+  },
+  {
+   "id": "chatgpt-plus",
+   "name": "ChatGPT Plus",
+   "vendor": "OpenAI",
+   "usdPerMonth": 20,
+   "cli": "codex",
+   "window": "5-hour window plus a weekly limit",
+   "runCommand": "node bin/run.mjs --suite frontier-py --provider codex --plan chatgpt-plus --quota-before SESSION,WEEKLY",
+   "planNote": "OpenAI publishes per-5-hour message ranges for Codex that span roughly 8 to 11 times. Run it on your own computer, not on a shared or CI machine."
+  },
+  {
+   "id": "copilot-pro",
+   "name": "GitHub Copilot Pro",
+   "vendor": "GitHub",
+   "usdPerMonth": 10,
+   "cli": "copilot",
+   "window": "Monthly AI credits (1,500 on Pro), no 5-hour window",
+   "noFiveHourWindow": true,
+   "runCommand": "node bin/run.mjs --suite frontier-py --provider copilot --plan copilot-pro --quota-before SESSION,WEEKLY",
+   "planNote": "Copilot moved to monthly AI credits, so a result here will read as clean tasks per month, not per 5 hours."
+  },
+  {
+   "id": "google-ai-pro",
+   "name": "Google AI Pro",
+   "vendor": "Google",
+   "usdPerMonth": 19.99,
+   "cli": "agy",
+   "window": "5-hour refresh plus a weekly limit",
+   "runCommand": "node bin/run.mjs --suite frontier-py --provider agy --plan google-ai-pro --quota-before SESSION,WEEKLY",
+   "planNote": "Runs go through the Antigravity CLI (agy). Gemini CLI no longer serves consumer Google plans."
+  },
+  {
+   "id": "opencode-free",
+   "name": "OpenCode Free",
+   "vendor": "OpenCode",
+   "usdPerMonth": 0,
+   "cli": "opencode",
+   "window": "Free models, no subscription session quota",
+   "planNote": "Muse Ember 1.1 Free (max) ran clean 38/38 across Frontier, Frontier-Py and Hard at $0 API cost on OpenCode's free tier, with 0 test edits. 19 distinct tasks run twice each at max effort. On Frontier and Frontier-Py, run 1 (3/8 and 2/6) was discarded after we fixed a bug in our OpenCode sandbox, and those files are not published, so runs 2 and 3 are shown there. Hard had no discarded run: its runs 1 and 2 are shown. The free window for this model ended on 15 Dec 2026 (Pacific time), so there is no command to run it.",
+   "noMeter": true
+  },
+  {
+   "id": "opencode-go",
+   "name": "OpenCode Go",
+   "vendor": "OpenCode",
+   "usdPerMonth": 10,
+   "cli": "opencode",
+   "window": "Dollar allowance: 5-hour window is 20% of the month, weekly 50%",
+   "runCommand": "node bin/run.mjs --suite frontier-py --provider opencode --plan opencode-go --quota-before SESSION,WEEKLY",
+   "planNote": "Its limits are stated as a dollar allowance."
+  }
+ ]
+}
+</script>
+<script src="app.js" defer></script>
+</body>
+</html>

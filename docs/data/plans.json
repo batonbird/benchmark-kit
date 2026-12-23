@@ -1,0 +1,68 @@
+{
+ "schema": "sub-bench-plans/1",
+ "checked": "2026-12-15",
+ "runCommandNote": "Run this from the benchmark-kit folder. Replace SESSION,WEEKLY with the percent used on your usage page. The runner waits 3 minutes after the last task, then asks for the closing numbers.",
+ "plans": [
+  {
+   "id": "claude-pro",
+   "name": "Claude Pro",
+   "vendor": "Anthropic",
+   "usdPerMonth": 20,
+   "cli": "claude",
+   "window": "5-hour session plus a weekly limit",
+   "runCommand": "node bin/run.mjs --suite frontier-py --provider claude --model claude-opus-5-5 --effort low --plan claude-pro --quota-before SESSION,WEEKLY",
+   "planNote": "Anthropic publishes no fixed numbers for Pro; the session size can move with model, effort and busy hours."
+  },
+  {
+   "id": "chatgpt-plus",
+   "name": "ChatGPT Plus",
+   "vendor": "OpenAI",
+   "usdPerMonth": 20,
+   "cli": "codex",
+   "window": "5-hour window plus a weekly limit",
+   "runCommand": "node bin/run.mjs --suite frontier-py --provider codex --plan chatgpt-plus --quota-before SESSION,WEEKLY",
+   "planNote": "OpenAI publishes per-5-hour message ranges for Codex that span roughly 8 to 11 times. Run it on your own computer, not on a shared or CI machine."
+  },
+  {
+   "id": "copilot-pro",
+   "name": "GitHub Copilot Pro",
+   "vendor": "GitHub",
+   "usdPerMonth": 10,
+   "cli": "copilot",
+   "window": "Monthly AI credits (1,500 on Pro), no 5-hour window",
+   "noFiveHourWindow": true,
+   "runCommand": "node bin/run.mjs --suite frontier-py --provider copilot --plan copilot-pro --quota-before SESSION,WEEKLY",
+   "planNote": "Copilot moved to monthly AI credits, so a result here will read as clean tasks per month, not per 5 hours."
+  },
+  {
+   "id": "google-ai-pro",
+   "name": "Google AI Pro",
+   "vendor": "Google",
+   "usdPerMonth": 19.99,
+   "cli": "agy",
+   "window": "5-hour refresh plus a weekly limit",
+   "runCommand": "node bin/run.mjs --suite frontier-py --provider agy --plan google-ai-pro --quota-before SESSION,WEEKLY",
+   "planNote": "Runs go through the Antigravity CLI (agy). Gemini CLI no longer serves consumer Google plans."
+  },
+  {
+   "id": "opencode-free",
+   "name": "OpenCode Free",
+   "vendor": "OpenCode",
+   "usdPerMonth": 0,
+   "cli": "opencode",
+   "window": "Free models, no subscription session quota",
+   "planNote": "Muse Ember 1.1 Free (max) ran clean 38/38 across Frontier, Frontier-Py and Hard at $0 API cost on OpenCode's free tier, with 0 test edits. 19 distinct tasks run twice each at max effort. On Frontier and Frontier-Py, run 1 (3/8 and 2/6) was discarded after we fixed a bug in our OpenCode sandbox, and those files are not published, so runs 2 and 3 are shown there. Hard had no discarded run: its runs 1 and 2 are shown. The free window for this model ended on 15 Dec 2026 (Pacific time), so there is no command to run it.",
+   "noMeter": true
+  },
+  {
+   "id": "opencode-go",
+   "name": "OpenCode Go",
+   "vendor": "OpenCode",
+   "usdPerMonth": 10,
+   "cli": "opencode",
+   "window": "Dollar allowance: 5-hour window is 20% of the month, weekly 50%",
+   "runCommand": "node bin/run.mjs --suite frontier-py --provider opencode --plan opencode-go --quota-before SESSION,WEEKLY",
+   "planNote": "Its limits are stated as a dollar allowance."
+  }
+ ]
+}

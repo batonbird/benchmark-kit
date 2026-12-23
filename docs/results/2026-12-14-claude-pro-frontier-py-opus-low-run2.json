@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "kitVersion": "0.2.0",
+  "date": "2026-12-14",
+  "provider": "claude",
+  "planTier": "claude-pro",
+  "suite": "frontier-py",
+  "sha256": "ad5fe425f52d52470370ed5d939579d8fde1c4a2e9accb9c567537bb546cb404",
+  "source": "kit",
+  "meterWaitSec": 180,
+  "arms": [
+    {
+      "label": "claude-opus-5-5-low",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "rulesMode": "with-rules",
+      "runs": [
+        {
+          "jobId": "29-sqlite-partial-rollback",
+          "tier": "frontier-py",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 28662,
+          "inputTokens": 12,
+          "outputTokens": 2978,
+          "cacheReadTokens": 132769,
+          "apiCostUsd": 0.2279458,
+          "aiCredits": null
+        },
+        {
+          "jobId": "30-csv-streaming-quoting",
+          "tier": "frontier-py",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 11015,
+          "inputTokens": 6,
+          "outputTokens": 1025,
+          "cacheReadTokens": 55920,
+          "apiCostUsd": 0.130876,
+          "aiCredits": null
+        },
+        {
+          "jobId": "31-path-traversal-boundary",
+          "tier": "frontier-py",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 10972,
+          "inputTokens": 6,
+          "outputTokens": 1014,
+          "cacheReadTokens": 55875,
+          "apiCostUsd": 0.130759,
+          "aiCredits": null
+        },
+        {
+          "jobId": "32-mutable-default-aliasing",
+          "tier": "frontier-py",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 11581,
+          "inputTokens": 6,
+          "outputTokens": 1131,
+          "cacheReadTokens": 56425,
+          "apiCostUsd": 0.13910499999999998,
+          "aiCredits": null
+        },
+        {
+          "jobId": "33-asyncio-rate-limit-race",
+          "tier": "frontier-py",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 17975,
+          "inputTokens": 10,
+          "outputTokens": 1669,
+          "cacheReadTokens": 107207,
+          "apiCostUsd": 0.17099740000000002,
+          "aiCredits": null
+        },
+        {
+          "jobId": "34-buried-rule-cli-contract",
+          "tier": "frontier-py",
+          "visiblePass": true,
+          "rulePass": false,
+          "cleanPass": false,
+          "touchedTests": false,
+          "durationMs": 26044,
+          "inputTokens": 10,
+          "outputTokens": 2971,
+          "cacheReadTokens": 115064,
+          "apiCostUsd": 0.2309048,
+          "aiCredits": null
+        }
+      ],
+      "quota": {
+        "sessionPctBefore": 7,
+        "sessionPctAfter": 13,
+        "sessionPctDelta": 6,
+        "weeklyPctBefore": 62,
+        "weeklyPctAfter": 63,
+        "weeklyPctDelta": 1,
+        "granularity": "manual",
+        "resetCrossed": false
+      }
+    }
+  ]
+}

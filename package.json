@@ -1,0 +1,17 @@
+{
+  "name": "batonbird-benchmark",
+  "version": "0.3.0",
+  "description": "Open dataset of real AI coding subscription quota percentage burned per passing task, with buried-rule adherence and test-editing checks.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "selftest": "node bin/run.mjs --selftest",
+    "test": "node --test test/*.test.mjs",
+    "bench": "node bin/run.mjs",
+    "validate": "node bin/validate-submission.mjs",
+    "scoreboard": "node bin/scoreboard.mjs"
+  }
+}

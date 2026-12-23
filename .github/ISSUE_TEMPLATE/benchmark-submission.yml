@@ -1,0 +1,39 @@
+name: Benchmark submission
+description: Send a validated, anonymous benchmark result without forking the repo.
+title: "[result] "
+labels: ["benchmark-result"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste the whole JSON file that `node bin/run.mjs` wrote to `results/`. Run `node bin/validate-submission.mjs <file>` on it first and check that it prints `ok`.
+
+        Read your usage page only after the runner's 180-second wait (or add the closing reading with `--finish`). The meter lags, and readings without a wait do not count in plan averages.
+
+        Do not paste prompts, code, diffs, file paths, login tokens, keys, cookies or account details. The validator rejects them, and so will a maintainer.
+  - type: textarea
+    id: result
+    attributes:
+      label: Result JSON
+      description: The entire file, unedited.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything unusual, such as a quota reset during the run or other traffic on the account. Leave blank if none.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran `node bin/validate-submission.mjs` on this file and it printed `ok`.
+          required: true
+        - label: This ran on my own account, with nothing else using it during the run.
+          required: true
+        - label: The file contains no login tokens, keys, cookies, prompts, code, paths or email addresses.
+          required: true

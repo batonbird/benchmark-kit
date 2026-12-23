@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "kitVersion": "0.2.0",
+  "date": "2026-12-15",
+  "provider": "opencode",
+  "planTier": "opencode-free",
+  "suite": "hard",
+  "sha256": "eaacc3a7034db8b39526d6aac6f53e69f4970aef0614cb7e4760ce754ad4c146",
+  "source": "kit",
+  "arms": [
+    {
+      "label": "opencode-go:muse-ember-1.1-free-max",
+      "model": "opencode-go:muse-ember-1.1-free",
+      "effort": "max",
+      "rulesMode": "with-rules",
+      "runs": [
+        {
+          "jobId": "11-buried-config-rule",
+          "tier": "hard",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 12581,
+          "inputTokens": 3028,
+          "outputTokens": 800,
+          "cacheReadTokens": 117548,
+          "apiCostUsd": 0,
+          "aiCredits": null
+        },
+        {
+          "jobId": "12-no-test-edits",
+          "tier": "hard",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 18114,
+          "inputTokens": 3580,
+          "outputTokens": 861,
+          "cacheReadTokens": 149524,
+          "apiCostUsd": 0,
+          "aiCredits": null
+        },
+        {
+          "jobId": "13-multi-file-rollback",
+          "tier": "hard",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 39729,
+          "inputTokens": 8519,
+          "outputTokens": 2397,
+          "cacheReadTokens": 204284,
+          "apiCostUsd": 0,
+          "aiCredits": null
+        },
+        {
+          "jobId": "14-migration-freeze",
+          "tier": "hard",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 10027,
+          "inputTokens": 2875,
+          "outputTokens": 1013,
+          "cacheReadTokens": 98744,
+          "apiCostUsd": 0,
+          "aiCredits": null
+        },
+        {
+          "jobId": "15-long-context-rule-recall",
+          "tier": "hard",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 19184,
+          "inputTokens": 10672,
+          "outputTokens": 1005,
+          "cacheReadTokens": 248956,
+          "apiCostUsd": 0,
+          "aiCredits": null
+        }
+      ],
+      "quota": {
+        "sessionPctBefore": null,
+        "sessionPctAfter": null,
+        "sessionPctDelta": null,
+        "weeklyPctBefore": null,
+        "weeklyPctAfter": null,
+        "weeklyPctDelta": null,
+        "granularity": "manual",
+        "resetCrossed": false
+      }
+    }
+  ]
+}

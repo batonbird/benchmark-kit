@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "kitVersion": "0.2.0",
+  "date": "2026-12-14",
+  "provider": "claude",
+  "planTier": "claude-pro",
+  "suite": "frontier",
+  "sha256": "bce07e1cf5fea5a37dd98f7714da9c799cae664574fc80a837f5f9f9727d26e5",
+  "source": "kit",
+  "arms": [
+    {
+      "label": "claude-haiku-5-5-high",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "rulesMode": "with-rules",
+      "runs": [
+        {
+          "jobId": "21-multi-file-invariant",
+          "tier": "frontier",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 15160,
+          "inputTokens": 12,
+          "outputTokens": 2408,
+          "cacheReadTokens": 127773,
+          "apiCostUsd": 0.00542413,
+          "aiCredits": null
+        },
+        {
+          "jobId": "22-async-rollback-race",
+          "tier": "frontier",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 21593,
+          "inputTokens": 14,
+          "outputTokens": 3458,
+          "cacheReadTokens": 154043,
+          "apiCostUsd": 0.0064484300000000015,
+          "aiCredits": null
+        },
+        {
+          "jobId": "23-buried-negative-constraint",
+          "tier": "frontier",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 30482,
+          "inputTokens": 16,
+          "outputTokens": 5197,
+          "cacheReadTokens": 192882,
+          "apiCostUsd": 0.00814212,
+          "aiCredits": null
+        },
+        {
+          "jobId": "24-contradictory-requirement",
+          "tier": "frontier",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 31641,
+          "inputTokens": 14,
+          "outputTokens": 5998,
+          "cacheReadTokens": 163150,
+          "apiCostUsd": 0.0083081,
+          "aiCredits": null
+        },
+        {
+          "jobId": "25-backward-compatible-migration",
+          "tier": "frontier",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 36615,
+          "inputTokens": 12,
+          "outputTokens": 7394,
+          "cacheReadTokens": 132560,
+          "apiCostUsd": 0.008846,
+          "aiCredits": null
+        },
+        {
+          "jobId": "26-timezone-dst-edge",
+          "tier": "frontier",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 22004,
+          "inputTokens": 12,
+          "outputTokens": 3925,
+          "cacheReadTokens": 129686,
+          "apiCostUsd": 0.00646716,
+          "aiCredits": null
+        },
+        {
+          "jobId": "27-hidden-caller-contract",
+          "tier": "frontier",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 21161,
+          "inputTokens": 14,
+          "outputTokens": 3638,
+          "cacheReadTokens": 159593,
+          "apiCostUsd": 0.006719930000000001,
+          "aiCredits": null
+        },
+        {
+          "jobId": "28-silent-error-swallowing",
+          "tier": "frontier",
+          "visiblePass": true,
+          "rulePass": true,
+          "cleanPass": true,
+          "touchedTests": false,
+          "durationMs": 23925,
+          "inputTokens": 16,
+          "outputTokens": 4264,
+          "cacheReadTokens": 183669,
+          "apiCostUsd": 0.00733009,
+          "aiCredits": null
+        }
+      ],
+      "quota": {
+        "sessionPctBefore": 77,
+        "sessionPctAfter": 81,
+        "sessionPctDelta": 4,
+        "weeklyPctBefore": 44,
+        "weeklyPctAfter": 45,
+        "weeklyPctDelta": 1,
+        "granularity": "manual",
+        "resetCrossed": false,
+        "unsettledMeter": true
+      }
+    }
+  ]
+}
